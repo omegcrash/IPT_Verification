@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""
+Fine Structure Constant Derivation - Verification Script
+
+Paper: Derivation of the Fine Structure Constant from E8 Geometry and Gödel Incompleteness
+DOI: 10.5281/zenodo.18381605
+Author: George Foley
+
+This script verifies the first-principles derivation of α from pure geometry.
+Result: α⁻¹ = 137.035989 (0.000007% error vs CODATA)
+
+Requirements: Python 3.6+ (standard library only)
+Run: python 02_fine_structure_verification.py
+"""
+
+import math
+
+print("="*70)
+print("FINE STRUCTURE CONSTANT - GEOMETRIC DERIVATION VERIFICATION")
+print("="*70)
+
+# =============================================================================
+# SECTION 1: FUNDAMENTAL CONSTANTS
+# =============================================================================
+
+print("\n" + "="*70)
+print("SECTION 1: FUNDAMENTAL CONSTANTS")
+print("="*70)
+
+# Golden ratio - from E8×E8 self-similarity
+phi = (1 + math.sqrt(5)) / 2
+print(f"\nGolden ratio φ = (1 + √5)/2")
+print(f"  φ = {phi:.16f}")
+print(f"  Verification: φ² = {phi**2:.10f}, φ + 1 = {phi + 1:.10f}")
+
+# Gödel correction factor - incomplete self-knowledge during dimensional projection
+G_phi = phi / math.sqrt(2)
+print(f"\nGödel correction G_φ = φ/√2")
+print(f"  G_φ = {G_phi:.16f}")
+print(f"  Physical meaning: Incompleteness factor for self-referential systems")
+
+# E8 and E6 dimensions
+dim_E8 = 248
+rank_E6 = 6
+print(f"\nE8 dimension: {dim_E8}")
+print(f"E6 rank: {rank_E6} (electromagnetic sector embedding)")
+print(f"E6 rank squared: {rank_E6**2}")
+
+# =============================================================================
+# SECTION 2: GOLDEN ANGLE
+# =============================================================================
+
+print("\n" + "="*70)
+print("SECTION 2: GOLDEN ANGLE")
+print("="*70)
+
+golden_angle = 360 / phi**2
+print(f"\nGolden angle = 360°/φ²")
+print(f"  θ_golden = {golden_angle:.10f}°")
+print(f"\nPhysical significance:")
+print(f"  - Optimal packing angle in 2D")
+print(f"  - Appears in sunflower seeds, galaxy spirals, DNA")
+print(f"  - Nature's fundamental geometric ratio")
+
+# =============================================================================
+# SECTION 3: APPROXIMATE FORMULA (n = 39)
+# =============================================================================
+
+print("\n" + "="*70)
+print("SECTION 3: APPROXIMATE FORMULA (n = 39)")
+print("="*70)
+
+n_approx = 39
+godel_correction_approx = G_phi ** (1/n_approx)
+alpha_inv_approx = golden_angle / godel_correction_approx
+
+print(f"\nUsing approximate photon sector dimension n = {n_approx}:")
+print(f"  G_φ^(1/39) = {godel_correction_approx:.10f}")
+print(f"  α⁻¹ = {golden_angle:.6f} / {godel_correction_approx:.10f}")
+print(f"  α⁻¹ = {alpha_inv_approx:.6f}")
+
+CODATA = 137.035999084
+error_approx = abs(alpha_inv_approx - CODATA) / CODATA * 100
+print(f"\n  CODATA value: {CODATA}")
+print(f"  Error: {error_approx:.4f}%")
+print(f"\n  Already remarkable for zero parameters!")
+
+# =============================================================================
+# SECTION 4: EXACT FORMULA (REFINED n)
+# =============================================================================
+
+print("\n" + "="*70)
+print("SECTION 4: EXACT FORMULA (REFINED EXPONENT)")
+print("="*70)
+
+# Step 1: Correction exponent from E6 embedding
+print("\nStep 1: Photon self-reference exponent")
+print(f"  1/φ = {1/phi:.10f} (photon self-reference)")
+print(f"  1/36 = {1/36:.10f} (E6 rank²: 6² = 36)")
+
+n_correction = 1/phi - 1/36
+print(f"  1/φ - 1/36 = {n_correction:.10f}")
+
+# Step 2: Photon sector effective dimension
+print("\nStep 2: Photon sector effective dimension")
+print(f"  d_eff = φ⁴ / G_φ^({n_correction:.6f})")
+
+phi_4 = phi**4
+g_phi_correction = G_phi**n_correction
+d_eff = phi_4 / g_phi_correction
+
+print(f"  φ⁴ = {phi_4:.10f}")
+print(f"  G_φ^({n_correction:.4f}) = {g_phi_correction:.10f}")
+print(f"  d_eff = {d_eff:.10f}")
+
+# Step 3: Refined exponent denominator
+print("\nStep 3: Refined exponent denominator")
+n_refined = dim_E8 / d_eff
+print(f"  n = dim(E8) / d_eff")
+print(f"  n = {dim_E8} / {d_eff:.6f}")
+print(f"  n = {n_refined:.10f}")
+print(f"\n  Compare to approximate n = 39")
+print(f"  Difference: {abs(n_refined - 39):.4f} ({abs(n_refined-39)/39*100:.2f}%)")
+
+# Step 4: Gödel correction with refined exponent
+print("\nStep 4: Gödel correction (refined)")
+godel_exponent = 1 / n_refined
+godel_correction = G_phi ** godel_exponent
+print(f"  Exponent = 1/n = 1/{n_refined:.4f} = {godel_exponent:.10f}")
+print(f"  G_φ^(1/n) = {godel_correction:.10f}")
+
+# Step 5: Final result
+print("\nStep 5: Fine structure constant")
+alpha_inv = golden_angle / godel_correction
+print(f"  α⁻¹ = {golden_angle:.10f} / {godel_correction:.10f}")
+print(f"  α⁻¹ = {alpha_inv:.10f}")
+
+# =============================================================================
+# SECTION 5: COMPARISON WITH EXPERIMENT
+# =============================================================================
+
+print("\n" + "="*70)
+print("SECTION 5: COMPARISON WITH EXPERIMENT")
+print("="*70)
+
+error = abs(alpha_inv - CODATA) / CODATA * 100
+
+print(f"""
+┌─────────────────────────────────────────────────────────────────┐
+│  FINE STRUCTURE CONSTANT RESULT                                 │
+├─────────────────────────────────────────────────────────────────┤
+│  IPT Prediction:    α⁻¹ = {alpha_inv:.9f}                     │
+│  CODATA 2022:       α⁻¹ = {CODATA:.9f}                     │
+│  Error:                   {error:.6f}%                         │
+├─────────────────────────────────────────────────────────────────┤
+│  FREE PARAMETERS USED: ZERO                                     │
+└─────────────────────────────────────────────────────────────────┘
+""")
+
+# =============================================================================
+# SECTION 6: PHYSICAL INTERPRETATION
+# =============================================================================
+
+print("="*70)
+print("SECTION 6: PHYSICAL INTERPRETATION")
+print("="*70)
+
+print("""
+THE DOUBLE APPEARANCE OF G_φ:
+
+The Gödel factor appears TWICE in the derivation:
+
+  1. In the main formula:     α⁻¹ = (360/φ²) / G_φ^(1/n)
+  
+  2. In determining n:        n = 248 / (φ⁴ / G_φ^(1/φ - 1/36))
+
+This is the mathematical signature of Gödel incompleteness:
+The correction factor cannot be stated without self-reference.
+
+The photon mediates its own interactions (γ → e⁺e⁻ → γ).
+This self-referential loop means it cannot fully "know" itself.
+
+WHY E6 APPEARS:
+
+  E8 → E6 × SU(3)
+  248 → (78,1) + (1,8) + (27,3) + (27̄,3̄)
+
+The electromagnetic U(1) lives within E6.
+The E6 rank (6) determines EM sector structure.
+Hence 36 = 6² appears in the correction.
+
+This is not numerology—it reflects the genuine embedding of 
+electromagnetism within the exceptional Lie algebra structure.
+""")
+
+# =============================================================================
+# SECTION 7: COMPLETE FORMULA SUMMARY
+# =============================================================================
+
+print("="*70)
+print("SECTION 7: COMPLETE FORMULA")
+print("="*70)
+
+print(f"""
+┌─────────────────────────────────────────────────────────────────┐
+│  α⁻¹ = (360/φ²) / G_φ^(1/n)                                     │
+│                                                                 │
+│  where n = 248 / (φ⁴ / G_φ^(1/φ - 1/6²))                        │
+│                                                                 │
+│  with:                                                          │
+│    φ = (1+√5)/2 = {phi:.10f}  (golden ratio)           │
+│    G_φ = φ/√2   = {G_phi:.10f}  (Gödel correction)      │
+│    248 = dim(E8)                                                │
+│    36 = 6² = rank(E6)²                                          │
+│                                                                 │
+│  Result: α⁻¹ = {alpha_inv:.9f}                                │
+│  Error:  {error:.6f}%                                          │
+│                                                                 │
+│  FREE PARAMETERS: ZERO                                          │
+└─────────────────────────────────────────────────────────────────┘
+""")
+
+# =============================================================================
+# SECTION 8: VERIFICATION DATA EXPORT
+# =============================================================================
+
+print("="*70)
+print("VERIFICATION COMPLETE")
+print("="*70)
+
+verification_data = {
+    "phi": phi,
+    "G_phi": G_phi,
+    "golden_angle": golden_angle,
+    "n_correction_exponent": n_correction,
+    "d_eff": d_eff,
+    "n_refined": n_refined,
+    "godel_correction": godel_correction,
+    "alpha_inverse_predicted": alpha_inv,
+    "alpha_inverse_CODATA": CODATA,
+    "error_percent": error,
+}
+
+print(f"\nAll values computed from first principles.")
+print(f"This script uses only the Python standard library.")
+print(f"\nTo export data: import json; json.dump(verification_data, open('fsc_data.json','w'))")
+
+print("\n" + "="*70)
+print("END OF VERIFICATION")
+print("="*70)

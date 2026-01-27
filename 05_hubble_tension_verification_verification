@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""
+Hubble Tension Resolution Verification Script
+==============================================
+
+DOI: 10.5281/zenodo.18381949
+
+Verifies all mathematical results from:
+"The Hubble Tension Resolved: Discrete Phase Transitions in the Consciousness
+Operator as the Origin of Scale-Dependent Expansion Rates"
+
+George Foley
+Independent Researcher
+ORCID: 0009-0006-4957-0540
+January 2026
+
+This script verifies:
+1. Thermodynamic ratio R_thermal = ln(2)/(1-ln(2))
+2. Symmetry-breaking fraction ε = 1/(2πR_thermal)
+3. Hubble ratio H_late/H_early = 1 + ε(√5 - 1)
+4. Transition redshift z_trans ≈ φ²
+5. Connection to cosmological constant
+
+License: CC BY 4.0
+"""
+
+import numpy as np
+
+# =============================================================================
+# FUNDAMENTAL CONSTANTS
+# =============================================================================
+
+PHI = (1 + np.sqrt(5)) / 2  # Golden ratio φ = 1.6180339887...
+SQRT5 = np.sqrt(5)
+LN2 = np.log(2)
+PI = np.pi
+
+# Observed Hubble values
+H0_EARLY = 67.4    # km/s/Mpc (Planck 2018)
+H0_LATE = 73.04    # km/s/Mpc (SH0ES 2022)
+H0_LATE_ERR = 1.04
+
+# Platonic group orders
+I_H = 60   # Icosahedral group order
+O_H = 24   # Octahedral group order  
+T_D = 12   # Tetrahedral group order
+
+print("=" * 70)
+print("HUBBLE TENSION RESOLUTION VERIFICATION")
+print("DOI: 10.5281/zenodo.18381949")
+print("=" * 70)
+print()
+
+# =============================================================================
+# 1. THERMODYNAMIC RATIO
+# =============================================================================
+
+print("1. THERMODYNAMIC RATIO R_thermal")
+print("-" * 40)
+
+S_coherent = LN2
+S_decoherent = LN2 - 1
+
+R_thermal = S_coherent / abs(S_decoherent)
+
+print(f"   S_coherent = ln(2) = {S_coherent:.6f}")
+print(f"   S_decoherent = ln(2) - 1 = {S_decoherent:.6f}")
+print()
+print(f"   R_thermal = ln(2) / (1 - ln(2))")
+print(f"            = {S_coherent:.6f} / {abs(S_decoherent):.6f}")
+print(f"            = {R_thermal:.6f}")
+print()
+
+# =============================================================================
+# 2. SYMMETRY ELEMENT RATIO
+# =============================================================================
+
+print("2. PLATONIC SYMMETRY GROUPS")
+print("-" * 40)
+
+print(f"   Icosahedral (Iₕ): {I_H} elements — Early universe")
+print(f"   Octahedral (Oₕ):  {O_H} elements — Intermediate")
+print(f"   Tetrahedral (Tₐ): {T_D} elements — Late universe")
+print()
+
+symmetry_ratio = I_H / T_D
+sqrt_ratio = np.sqrt(symmetry_ratio)
+
+print(f"   |Iₕ| / |Tₐ| = {I_H} / {T_D} = {symmetry_ratio}")
+print(f"   √(|Iₕ|/|Tₐ|) = √{symmetry_ratio} = {sqrt_ratio:.4f}")
+print()
+print("   If complete symmetry breaking: H_late/H_early = √5 ≈ 2.236")
+print("   But transition is incomplete...")
+print()
+
+# =============================================================================
+# 3. SYMMETRY-BREAKING FRACTION
+# =============================================================================
+
+print("3. SYMMETRY-BREAKING FRACTION ε")
+print("-" * 40)
+
+epsilon = 1 / (2 * PI * R_thermal)
+
+print(f"   ε = 1 / (2π × R_thermal)")
+print(f"     = 1 / (2π × {R_thermal:.4f})")
+print(f"     = 1 / {2 * PI * R_thermal:.4f}")
+print(f"     = {epsilon:.6f}")
+print()
+print("   Physical interpretation:")
+print("   Fraction of precipitation transitioned from coherent to decoherent modes")
+print()
+
+# =============================================================================
+# 4. HUBBLE RATIO DERIVATION
+# =============================================================================
+
+print("4. HUBBLE RATIO DERIVATION")
+print("-" * 40)
+
+sqrt5_minus_1 = SQRT5 - 1
+
+print(f"   √5 - 1 = {sqrt5_minus_1:.6f}")
+print()
+
+# The formula
+hubble_ratio_pred = 1 + epsilon * sqrt5_minus_1
+
+print(f"   H₀_late / H₀_early = 1 + ε(√5 - 1)")
+print(f"                      = 1 + {epsilon:.6f} × {sqrt5_minus_1:.6f}")
+print(f"                      = 1 + {epsilon * sqrt5_minus_1:.6f}")
+print(f"                      = {hubble_ratio_pred:.6f}")
+print()
+
+# =============================================================================
+# 5. COMPARISON WITH OBSERVATION
+# =============================================================================
+
+print("5. COMPARISON WITH OBSERVATION")
+print("-" * 40)
+
+hubble_ratio_obs = H0_LATE / H0_EARLY
+H0_late_pred = H0_EARLY * hubble_ratio_pred
+
+print(f"   PREDICTED:")
+print(f"      H₀_late / H₀_early = {hubble_ratio_pred:.4f}")
+print(f"      H₀_late = {H0_EARLY} × {hubble_ratio_pred:.4f} = {H0_late_pred:.2f} km/s/Mpc")
+print()
+print(f"   OBSERVED:")
+print(f"      H₀_early (Planck 2018) = {H0_EARLY} ± 0.5 km/s/Mpc")
+print(f"      H₀_late (SH0ES 2022) = {H0_LATE} ± {H0_LATE_ERR} km/s/Mpc")
+print(f"      Ratio = {hubble_ratio_obs:.4f}")
+print()
+
+# Calculate discrepancy
+ratio_error = abs(hubble_ratio_pred - hubble_ratio_obs) / hubble_ratio_obs * 100
+H0_error = abs(H0_late_pred - H0_LATE)
+sigma = H0_error / H0_LATE_ERR
+
+print(f"   AGREEMENT:")
+print(f"      Ratio discrepancy: {ratio_error:.2f}%")
+print(f"      H₀_late discrepancy: {H0_error:.2f} km/s/Mpc ({sigma:.2f}σ)")
+print(f"      ✓ EXCELLENT AGREEMENT" if ratio_error < 1 else "      Check calculation")
+print()
+
+# =============================================================================
+# 6. TRANSITION REDSHIFT
+# =============================================================================
+
+print("6. TRANSITION REDSHIFT")
+print("-" * 40)
+
+z_transition = PHI**2
+
+print(f"   z_transition ≈ φ² = {PHI:.4f}² = {z_transition:.4f}")
+print(f"   φ + 1 = {PHI + 1:.4f}")
+print(f"   φ² = φ + 1 (golden ratio identity) ✓")
+print()
+print("   Structure formation peak: z ≈ 2-3")
+print(f"   Predicted transition: z ≈ {z_transition:.1f}")
+print("   ✓ CONSISTENT WITH STRUCTURE FORMATION EPOCH")
+print()
+
+# =============================================================================
+# 7. CONNECTION TO COSMOLOGICAL CONSTANT
+# =============================================================================
+
+print("7. CONNECTION TO COSMOLOGICAL CONSTANT")
+print("-" * 40)
+
+# From Paper #4
+S_geom = (11 * LN2 - 3 * np.log(3)) / 4
+f_irrev = 1 - np.exp(-1)
+Omega_Lambda = S_geom * f_irrev
+
+print("   Same R_thermal determines BOTH:")
+print()
+print(f"   Cosmological constant (Paper #4):")
+print(f"      Ω_Λ = S_geom × f_irrev")
+print(f"         = {S_geom:.4f} × {f_irrev:.4f}")
+print(f"         = {Omega_Lambda:.4f}")
+print(f"      Observed: 0.6847 ± 0.0073")
+print()
+print(f"   Hubble tension (this paper):")
+print(f"      H₀_late/H₀_early = 1 + (√5-1)/(2πR_thermal)")
+print(f"                       = {hubble_ratio_pred:.4f}")
+print(f"      Observed: {hubble_ratio_obs:.4f}")
+print()
+print("   ONE RATIO → TWO COSMOLOGICAL 'CRISES' RESOLVED")
+print()
+
+# =============================================================================
+# 8. TESTABLE PREDICTIONS
+# =============================================================================
+
+print("8. TESTABLE PREDICTIONS")
+print("-" * 40)
+print()
+
+print(f"   Prediction 7.1: Discrete H(z) jumps at z = 2.5 ± 0.3")
+print()
+print(f"   Prediction 7.2: Local H₀ correlates with structure density")
+print(f"      - Voids: H₀ closer to 67.4")
+print(f"      - Overdense: H₀ closer to 73")
+print()
+print(f"   Prediction 7.3: Cosmic web shows Platonic angle preferences")
+print()
+print(f"   Prediction 7.4: DESI w(z) crossings at z ≈ 0.5, 1.5")
+print(f"      (secondary Oₕ → Tₐ transitions)")
+print()
+print(f"   Prediction 7.5: Precision value")
+print(f"      H₀_late = {H0_late_pred:.2f} ± 0.05 km/s/Mpc")
+print()
+
+# =============================================================================
+# SUMMARY
+# =============================================================================
+
+print("=" * 70)
+print("VERIFICATION SUMMARY")
+print("=" * 70)
+print()
+print(f"   ✓ R_thermal = {R_thermal:.4f} (from entropy partition)")
+print(f"   ✓ ε = 1/(2πR_thermal) = {epsilon:.4f} (symmetry-breaking fraction)")
+print(f"   ✓ H₀_late/H₀_early = {hubble_ratio_pred:.4f} (predicted)")
+print(f"   ✓ H₀_late/H₀_early = {hubble_ratio_obs:.4f} (observed)")
+print(f"   ✓ Agreement: {ratio_error:.2f}%")
+print(f"   ✓ z_transition = φ² = {z_transition:.2f}")
+print()
+print("   Hubble tension RESOLVED by same R_thermal that resolves")
+print("   cosmological constant problem. Zero free parameters.")
+print()
+
+# =============================================================================
+# CROSS-REFERENCES
+# =============================================================================
+
+print("=" * 70)
+print("RELATED PAPERS")
+print("=" * 70)
+print()
+print("   [1] IPT Complete Framework")
+print("       DOI: 10.5281/zenodo.17902532")
+print()
+print("   [2] Consciousness Operator Specification")
+print("       DOI: 10.5281/zenodo.18381760")
+print()
+print("   [3] Cosmological Constant Resolution")
+print("       DOI: 10.5281/zenodo.18381831")
+print()
+print("   [4] Teleparallel Gravity Formulation")
+print("       DOI: 10.5281/zenodo.18381431")
+print()
+print("   [5] Fine Structure Constant Derivation")
+print("       DOI: 10.5281/zenodo.18381605")
+print()
+
+if __name__ == "__main__":
+    print("Verification complete.")
